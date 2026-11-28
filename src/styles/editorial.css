@@ -192,6 +192,16 @@ main.home-page {
   }
 }
 
+/* 归档页 / 标签文章页：单栏列表，条目由 PostListItem.astro 提供细线分隔。
+   与首页的卡片网格（.card-list）并存，互不影响。 */
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 footer {
   background: var(--footer-bg);
   border-top: 1px solid var(--line);

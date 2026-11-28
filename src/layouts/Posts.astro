@@ -5,7 +5,7 @@ import ContentSingle from "@layouts/ContentSingle.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import Pagination from "@components/Pagination.astro";
-import PostCard from "@components/PostCard.astro";
+import PostListItem from "@components/PostListItem.astro";
 import getPostStats from "@utils/postStats";
 import { SITE } from "@config";
 
@@ -21,12 +21,12 @@ const { currentPage, totalPages, paginatedPosts } = Astro.props;
 <Layout title={`文章 | ${SITE.title}`}>
   <Header activeNav="posts" />
   <ContentSingle pageTitle="文章" pageDesc="全部已发布的文章，按更新时间排列。">
-    <ul class="card-list">
+    <ul class="post-list">
       {
         paginatedPosts.map(({ data, slug, body }) => {
           const { count, minutes } = getPostStats(body);
           return (
-            <PostCard
+            <PostListItem
               href={`/posts/${slug}/`}
               frontmatter={data}
               wordCount={count}

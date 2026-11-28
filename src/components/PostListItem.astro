@@ -1,0 +1,139 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { slugifyStr } from "@utils/slugify";
+import { tagLabel } from "@utils/tagLabel";
+import { formatCount } from "@utils/postStats";
+
+export interface Props {
+  href: string;
+  frontmatter: CollectionEntry<"blog">["data"];
+  wordCount?: number;
+  readingMinutes?: number;
+}
+const { href, frontmatter, wordCount, readingMinutes } = Astro.props;
+const { title, pubDatetime, modDatetime, description, tags } = frontmatter;
+
+const hasStats = wordCount !== undefined && wordCount > 0;
+const isModified = Boolean(modDatetime && modDatetime > pubDatetime);
+const date = new Date(isModified ? modDatetime! : pubDatetime);
+const dateLabel = isModified ? "更新于" : "发布于";
+const dateText = date
+  .toLocaleDateString("zh-CN", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  })
+  .replace(/(\d+)年(\d+)月(\d+)日/, "$1 年 $2 月 $3 日");
+---
+
+<li class="post-item">
+  <article>
+    <h2 class="post-item__title"><a href={href}>{title}</a></h2>
+
+    <div class="post-item-meta">
+      <span>{dateLabel}</span>
+      <time datetime={date.toISOString()}>{dateText}</time>
+      {
+        hasStats && (
+          <>
+            <span class="meta-dot" aria-hidden="true">
+              ·
+            </span>
+            <span>{formatCount(wordCount)} 字</span>
+            <span class="meta-dot" aria-hidden="true">
+              ·
+            </span>
+            <span>{readingMinutes} 分钟</span>
+          </>
+        )
+      }
+    </div>
+
+    {description && <p class="post-excerpt">{description}</p>}
+
+    {
+      tags.length > 0 && (
+        <ul class="post-tags">
+          {tags.map(tag => (
+            <li>
+              <a href={`/tags/${slugifyStr(tag)}/`}>#{tagLabel(tag)}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </article>
+</li>
+
+<style>
+  /* 单栏列表条目：细线分隔、无卡片边框与阴影。
+     字段与首页卡片一致（标题 → 元信息 → 摘要 → 标签），配色全部复用变量。 */
+  .post-item {
+    list-style: none;
+    min-width: 0;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .post-item:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .post-item__title {
+    margin: 0 0 0.6rem;
+    font-family: "Ali PuHuiTi", var(--display-font), sans-serif;
+    font-size: clamp(1.125rem, 1.2vw + 0.85rem, 1.375rem);
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .post-item__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .post-item:hover .post-item__title {
+    color: var(--accent);
+  }
+
+  .post-item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.4rem;
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+  }
+  .meta-dot {
+    opacity: 0.65;
+  }
+
+  .post-excerpt {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    list-style: none;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    font-size: 0.75rem;
+  }
+  .post-tags a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .post-tags a:hover {
+    color: var(--accent);
+  }
+</style>
