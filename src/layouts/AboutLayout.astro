@@ -24,7 +24,7 @@ const { frontmatter } = Astro.props;
       class="prose prose-img:border-0"
       style="max-width: var(--reading-width); margin-inline: auto"
     >
-      <h1>{frontmatter.title}</h1>
+      <h1 class="sr-only">{frontmatter.title}</h1>
       <slot />
     </section>
   </main>
@@ -37,16 +37,6 @@ const { frontmatter } = Astro.props;
   #about {
     padding-inline: var(--page-gutter);
     padding-block: 2.5rem 4rem;
-  }
-  #about h1 {
-    margin: 0 0 2.5rem !important;
-    color: var(--ink) !important;
-    font-family: var(--display-font), "PingFang SC", "Noto Sans CJK SC",
-      sans-serif !important;
-    font-size: clamp(1.75rem, 3vw, 2.25rem) !important;
-    font-weight: 500 !important;
-    line-height: 1.3 !important;
-    letter-spacing: -0.025em !important;
   }
   #about :global(h3) {
     position: relative;
