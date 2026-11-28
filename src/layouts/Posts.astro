@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import ContentSingle from "@layouts/ContentSingle.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import Pagination from "@components/Pagination.astro";
@@ -20,6 +21,7 @@ const { currentPage, totalPages, paginatedPosts } = Astro.props;
 
 <Layout title={`文章 | ${SITE.title}`}>
   <Header activeNav="posts" />
+  <Breadcrumbs />
   <ContentSingle pageTitle="文章" pageDesc="全部已发布的文章，按更新时间排列。">
     <ul class="post-list">
       {
