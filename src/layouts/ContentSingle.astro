@@ -2,9 +2,8 @@
 interface Props {
   pageTitle: string | [string, string];
   titleTransition?: string;
-  pageDesc?: string;
 }
-const { pageTitle, titleTransition, pageDesc } = Astro.props;
+const { pageTitle, titleTransition } = Astro.props;
 ---
 
 <main id="main-content" class="content-single">
@@ -19,7 +18,6 @@ const { pageTitle, titleTransition, pageDesc } = Astro.props;
         <h1>{pageTitle}</h1>
       )
     }
-    {pageDesc && <p>{pageDesc}</p>}
   </header>
   <slot />
 </main>
@@ -43,10 +41,5 @@ const { pageTitle, titleTransition, pageDesc } = Astro.props;
     color: var(--ink);
     font: 600 clamp(1.7rem, 3vw, 2.25rem) / 1.2 var(--display-font);
     letter-spacing: -0.035em;
-  }
-  .content-head p {
-    margin: 0.4rem 0 0;
-    color: var(--muted);
-    font-style: italic;
   }
 </style>

@@ -3,13 +3,11 @@ import Breadcrumbs from "@components/Breadcrumbs.astro";
 
 interface StringTitleProp {
   pageTitle: string;
-  pageDesc?: string;
 }
 
 interface ArrayTitleProp {
   pageTitle: [string, string];
   titleTransition: string;
-  pageDesc?: string;
 }
 
 export type Props = StringTitleProp | ArrayTitleProp;
@@ -31,7 +29,6 @@ const { props } = Astro;
       <h1>{props.pageTitle}</h1>
     )
   }
-  <p>{props.pageDesc}</p>
   <slot />
 </main>
 
@@ -42,8 +39,5 @@ const { props } = Astro;
   }
   #main-content h1 {
     @apply text-2xl font-semibold sm:text-3xl;
-  }
-  #main-content p {
-    @apply mb-6 mt-2 italic;
   }
 </style>

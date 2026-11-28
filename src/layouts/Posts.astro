@@ -22,7 +22,7 @@ const { currentPage, totalPages, paginatedPosts } = Astro.props;
 <Layout title={`文章 | ${SITE.title}`}>
   <Header activeNav="posts" />
   <Breadcrumbs />
-  <ContentSingle pageTitle="文章" pageDesc="全部已发布的文章，按更新时间排列。">
+  <ContentSingle pageTitle="文章">
     <ul class="post-list">
       {
         paginatedPosts.map(({ data, slug, body }) => {

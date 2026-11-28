@@ -26,11 +26,7 @@ const displayTag = tagLabel(tagName);
 <Layout title={`标签：${displayTag} | ${SITE.title}`}>
   <Header activeNav="tags" />
   <Breadcrumbs />
-  <ContentSingle
-    pageTitle={[`标签：`, `${displayTag}`]}
-    titleTransition={tag}
-    pageDesc={`所有带有「${displayTag}」标签的文章。`}
-  >
+  <ContentSingle pageTitle={[`标签：`, `${displayTag}`]} titleTransition={tag}>
     <ul class="post-list">
       {
         paginatedPosts.map(({ data, slug, body }) => {
