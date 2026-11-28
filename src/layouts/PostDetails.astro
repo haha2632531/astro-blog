@@ -102,13 +102,15 @@ const layoutProps = {
     </div>
 
     <div class="post-after">
-      <ul class="my-8">
-        {tags.map(tag => <Tag tag={slugifyStr(tag)} />)}
-      </ul>
+      <div class="post-tags-row">
+        <span class="post-after-label">标签</span>
+        <ul>
+          {tags.map(tag => <Tag tag={slugifyStr(tag)} />)}
+        </ul>
+      </div>
 
-      <div
-        class="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row-reverse sm:items-end sm:gap-4"
-      >
+      <div class="post-share-row">
+        <ShareLinks />
         <button
           id="back-to-top"
           class="focus-outline whitespace-nowrap py-1 hover:opacity-75"
@@ -120,8 +122,6 @@ const layoutProps = {
           </svg>
           <span>回到顶部</span>
         </button>
-
-        <ShareLinks />
       </div>
     </div>
   </main>

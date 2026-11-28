@@ -4,6 +4,8 @@
      仅影响布局，不涉及任何配色。 */
   --page-width: 62rem;
   --page-gutter: 1rem;
+  /* 内页正文阅读列：约 40 汉字/行，长文更舒适；首页卡片网格不使用此值 */
+  --reading-width: 42rem;
 
   --ink: #17231c;
   --muted: #607067;

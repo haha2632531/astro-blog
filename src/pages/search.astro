@@ -7,24 +7,190 @@ import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import SearchBar from "@components/Search";
 import getSortedPosts from "@utils/getSortedPosts";
+import tagLabel from "@utils/tagLabel";
 
-// Retrieve all published articles
 const posts = await getCollection("blog", ({ data }) => !data.draft);
 const sortedPosts = getSortedPosts(posts);
 
-// List of items to search in
 const searchList = sortedPosts.map(({ data, slug }) => ({
   title: data.title,
   description: data.description,
   data,
   slug,
 }));
+
+const tagCounts = new Map<string, number>();
+posts.forEach(post =>
+  (post.data.tags ?? []).forEach(raw => {
+    tagCounts.set(raw, (tagCounts.get(raw) ?? 0) + 1);
+  })
+);
+const popularTags = Array.from(tagCounts.entries())
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 8)
+  .map(([tag]) => ({ label: tagLabel(tag), href: `/tags/${tag}/` }));
+
+const recentPosts = sortedPosts.slice(0, 3).map(({ data, slug }) => ({
+  label: data.title,
+  href: `/posts/${slug}/`,
+}));
 ---
 
 <Layout title={`搜索 | ${SITE.title}`}>
   <Header activeNav="search" />
   <Main pageTitle="搜索" pageDesc="搜索全部文章、标签与内容...">
-    <SearchBar client:load searchList={searchList} />
+    <SearchBar
+      client:load
+      searchList={searchList}
+      popularTags={popularTags}
+      recentPosts={recentPosts}
+    />
   </Main>
   <Footer />
 </Layout>
+
+<style is:global>
+  .search-shell {
+    max-width: var(--reading-width);
+    margin-inline: auto;
+    padding-block: 1rem 2rem;
+  }
+  .search-label {
+    position: relative;
+    display: block;
+  }
+  .search-icon {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    padding-left: 0.75rem;
+    opacity: 0.75;
+  }
+  .search-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: var(--muted);
+  }
+  .search-input {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--white);
+    padding: 0.875rem 1rem 0.875rem 2.75rem;
+    color: var(--ink);
+    font-family: var(--display-font), "PingFang SC", sans-serif;
+    font-size: 0.9375rem;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+  }
+  .search-input::placeholder {
+    color: var(--muted);
+    opacity: 0.75;
+  }
+  .search-idle {
+    margin-top: 2.5rem;
+  }
+  .search-block {
+    margin-bottom: 2.5rem;
+  }
+  .search-block h2 {
+    margin: 0 0 1rem;
+    color: var(--ink);
+    font-family: var(--display-font), "PingFang SC", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .search-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .search-tags a {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    text-decoration: none;
+  }
+  .search-tags a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .search-suggestions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .search-suggestions li {
+    border-bottom: 1px solid var(--line);
+  }
+  .search-suggestions a {
+    display: block;
+    padding: 0.75rem 0;
+    color: var(--ink);
+    font-family: var(--display-font), "PingFang SC", sans-serif;
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .search-suggestions a:hover {
+    color: var(--accent);
+  }
+  .search-count {
+    margin: 2rem 0 1rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .search-results ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .search-result {
+    border-bottom: 1px solid var(--line);
+  }
+  .search-result-link {
+    display: block;
+    padding: 1.25rem 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .search-result-link h2,
+  .search-result-link h3 {
+    margin: 0 0 0.4rem;
+    color: var(--ink);
+    font-family: var(--display-font), "PingFang SC", sans-serif;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .search-result-link:hover h2,
+  .search-result-link:hover h3 {
+    color: var(--accent);
+  }
+  .search-result-desc {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+  .search-empty {
+    margin-top: 2.5rem;
+    padding: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  .search-empty p {
+    margin: 0.25rem 0;
+  }
+  .search-empty a {
+    color: var(--accent);
+  }
+</style>

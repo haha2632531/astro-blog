@@ -89,14 +89,47 @@
 
 .post-after {
   min-width: 0;
-  margin-top: 0.5rem;
+  max-width: var(--reading-width);
+  margin: 1.25rem auto 0;
+}
+/* 文末拆成两段：标签一段、分享与回顶一段，中间细线分隔 */
+.post-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+.post-after-label {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-family: var(--mono-font);
+}
+.post-tags-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.post-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
 }
 
 /* ---------- 正文 .prose：1rem / 1.8 ---------- */
 #article.prose {
   min-width: 0;
-  max-width: 100%;
-  margin: 0;
+  /* 慢阅读：正文文字列收窄到 42rem 居中，表格与代码块仍可横向铺满卡片 */
+  max-width: var(--reading-width);
+  margin-inline: auto;
+  margin-block: 0;
   padding: 0;
   color: var(--prose);
   font-family: var(--display-font), "PingFang SC", "Noto Sans CJK SC", sans-serif;

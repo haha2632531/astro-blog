@@ -4,21 +4,96 @@ import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import Layout from "@layouts/Layout.astro";
 import Main from "@layouts/Main.astro";
-import Tag from "@components/Tag.astro";
-import getUniqueTags from "@utils/getUniqueTags";
+import groupTags from "@utils/groupTags";
 import { SITE } from "@config";
 
 const posts = await getCollection("blog");
-
-let tags = getUniqueTags(posts);
+const groups = groupTags(posts);
+const tagCount = groups.reduce((sum, group) => sum + group.tags.length, 0);
 ---
 
 <Layout title={`标签 | ${SITE.title}`}>
   <Header activeNav="tags" />
   <Main pageTitle="标签" pageDesc="浏览博客中使用的所有标签。">
-    <ul>
-      {tags.map(({ tag }) => <Tag {tag} size="lg" />)}
-    </ul>
+    <div class="tags-index">
+      <p class="tags-summary">{tagCount} 个标签 · {posts.length} 篇文章</p>
+      {
+        groups.map(group => (
+          <section class="tag-group">
+            <h2>{group.name}</h2>
+            <ul>
+              {group.tags.map(({ tag, label, count }) => (
+                <li>
+                  <a href={`/tags/${tag}/`}>
+                    <span class="tag-label">#{label}</span>
+                    <span class="tag-count">{count}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
   </Main>
   <Footer />
 </Layout>
+
+<style>
+  .tags-index {
+    max-width: var(--reading-width);
+    margin-inline: auto;
+    padding-block: 1rem 2rem;
+  }
+  .tags-summary {
+    margin: 0 0 2rem;
+    color: var(--muted);
+    font-family: var(--mono-font);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .tag-group {
+    margin-bottom: 2.5rem;
+  }
+  .tag-group h2 {
+    margin: 0 0 1rem;
+    color: var(--ink);
+    font-family: var(--display-font), "PingFang SC", sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .tag-group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tag-group a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    text-decoration: none;
+    transition:
+      border-color 0.18s,
+      color 0.18s;
+  }
+  .tag-group a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .tag-count {
+    color: var(--muted);
+    font-family: var(--mono-font);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.75;
+  }
+</style>
