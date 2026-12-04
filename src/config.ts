@@ -26,27 +26,29 @@ export const LOGO_IMAGE = {
 export const SOCIALS: SocialObjects = [
   {
     name: "Github",
-    href: "https://github.com/satnaing/astro-paper",
+    href: "https://github.com/haha2632531",
     linkTitle: `在 GitHub 上查看 ${SITE.title}`,
     active: true,
   },
   {
+    // 模板残留：原作者 satnaing 的社交主页不是本站的，全部停用；
+    // 如需启用，请填入自己的真实主页地址，不要沿用模板链接。
     name: "Facebook",
     href: "https://github.com/satnaing/astro-paper",
     linkTitle: `${SITE.title} 在 Facebook 上`,
-    active: true,
+    active: false,
   },
   {
     name: "Instagram",
     href: "https://github.com/satnaing/astro-paper",
     linkTitle: `${SITE.title} 在 Instagram 上`,
-    active: true,
+    active: false,
   },
   {
     name: "LinkedIn",
     href: "https://github.com/satnaing/astro-paper",
     linkTitle: `${SITE.title} 在 LinkedIn 上`,
-    active: true,
+    active: false,
   },
   {
     name: "Mail",
