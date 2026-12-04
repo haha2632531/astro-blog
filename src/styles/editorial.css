@@ -120,14 +120,29 @@ a {
   line-height: 1.85;
 }
 
-/* 导航栏浮动卡片：吸顶 + 圆角 + 阴影，配色复用现有变量，不新增颜色 */
+/* 导航栏浮动卡片：固定定位跟随滚动 + 圆角 + 阴影，配色复用现有变量，不新增颜色。
+   上一版 position: sticky 在 body 为 flex 纵向布局时跟随不可靠，
+   改用 fixed 保证任何页面滚动时导航都留在视口顶部；
+   body 顶部留出导航高度，避免内容被固定导航盖住。 */
 header {
-  position: sticky;
+  position: fixed;
   top: 0.75rem;
+  left: 0;
+  right: 0;
   z-index: 50;
   background: transparent;
   border-bottom: 0;
   padding-inline: var(--page-gutter);
+}
+
+body {
+  padding-top: 5.5rem;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding-top: 5rem;
+  }
 }
 
 header .nav-container {
