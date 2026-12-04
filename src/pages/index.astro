@@ -7,7 +7,6 @@ import LinkButton from "@components/LinkButton.astro";
 import PostCard from "@components/PostCard.astro";
 import getSortedPosts from "@utils/getSortedPosts";
 import getPostStats from "@utils/postStats";
-import { SITE } from "@config";
 
 const posts = await getCollection("blog");
 const sortedPosts = getSortedPosts(posts);
@@ -17,18 +16,6 @@ const recentPosts = sortedPosts.slice(0, 8);
 <Layout>
   <Header />
   <main id="main-content" class="home-page">
-    <section class="masthead" aria-labelledby="site-title">
-      <h1 id="site-title" class="masthead__title">{SITE.title}</h1>
-      <p class="masthead__desc">{SITE.desc}</p>
-      <p class="masthead__meta">
-        <span>共 {sortedPosts.length} 篇文章</span>
-        <span class="meta-dot" aria-hidden="true">·</span>
-        <a href="/search/">搜索文章</a>
-        <span class="meta-dot" aria-hidden="true">·</span>
-        <a href="/posts/">文章归档</a>
-      </p>
-    </section>
-
     <div class="home-single-col">
       <ul class="card-list">
         {
