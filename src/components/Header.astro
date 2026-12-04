@@ -188,7 +188,8 @@ const { activeNav } = Astro.props;
     max-width: var(--page-width);
   }
   .top-nav-wrap {
-    @apply relative flex w-full items-start justify-between p-4 sm:items-center sm:py-8;
+    /* 吸顶后页头不宜过高：上下内边距由 2rem 收为 1rem */
+    @apply relative flex w-full items-start justify-between p-4 sm:items-center sm:py-4;
   }
   .logo {
     @apply absolute py-1 text-xl font-semibold sm:static sm:text-2xl;
@@ -262,6 +263,44 @@ const { activeNav } = Astro.props;
   }
   .menu-icon.is-active .close {
     @apply opacity-100;
+  }
+
+  /* 窄屏断点从 Tailwind 的 sm（640px）提高到 900px：640–900px 之间
+     5 个导航词 + 搜索框 + 登录 + 主题切换根本排不下，旧样式会在此
+     折行并把词竖向拆开（线上审计的实测缺陷）。900px 以下一律收进
+     汉堡菜单，900px 以上才横向展开。ID 选择器的优先级高于
+     Tailwind 的 sm: 类，因此无需改动模板里的类名。 */
+  @media (max-width: 899px) {
+    .hamburger-menu {
+      display: block !important;
+    }
+    #menu-items {
+      display: none;
+    }
+    #menu-items:not(.display-none) {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      margin-top: 0.75rem;
+    }
+    #menu-items li {
+      justify-content: flex-start;
+    }
+    #menu-items li a {
+      text-align: left;
+    }
+    #menu-items .nav-search form {
+      width: 100%;
+    }
+  }
+  @media (min-width: 900px) {
+    .hamburger-menu {
+      display: none !important;
+    }
+    #menu-items {
+      display: flex !important;
+    }
   }
 </style>
 
