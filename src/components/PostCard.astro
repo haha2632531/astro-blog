@@ -92,23 +92,13 @@ const dateText = date
     border: 1px solid var(--line);
     border-radius: 0.875rem;
     background: var(--white);
-    box-shadow: 0 2px 10px color-mix(in srgb, var(--ink) 6%, transparent);
     transition:
       border-color 0.18s ease,
-      transform 0.18s ease,
-      box-shadow 0.18s ease;
+      transform 0.18s ease;
   }
-  /* 文章卡片浮动：悬停上浮 + 阴影加深 */
   .post-card-inner:hover {
     border-color: var(--accent);
-    transform: translateY(-4px);
-    box-shadow: 0 14px 32px color-mix(in srgb, var(--ink) 14%, transparent);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .post-card-inner,
-    .post-card-inner:hover {
-      transform: none;
-    }
+    transform: translateY(-2px);
   }
 
   /* 标题仍用阿里普惠体；普通卡 1.125rem，
