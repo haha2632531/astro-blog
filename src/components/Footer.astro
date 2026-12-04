@@ -28,11 +28,6 @@ const { noMarginTop = false } = Astro.props;
         <path d="M4 11a9 9 0 0 1 9 9"></path>
       </svg>
     </a>
-    <nav class="footer-nav" aria-label="页脚导航">
-      <a href="/posts/">文章</a>
-      <a href="/tags/">标签</a>
-      <a href="/about/">关于我</a>
-    </nav>
     <p class="footer-line">&#169; {currentYear} &#183; {SITE.title}</p>
     <p class="footer-sub">由 Astro 构建 &#183; 基于 AstroPaper 主题</p>
   </div>
@@ -74,23 +69,6 @@ const { noMarginTop = false } = Astro.props;
     stroke-width: 2px;
     stroke-linecap: round;
     stroke-linejoin: round;
-  }
-
-  .footer-nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.25rem 1.25rem;
-    margin-top: 0.75rem;
-  }
-  .footer-nav a {
-    color: var(--muted);
-    font-size: 0.8125rem;
-    text-decoration: none;
-  }
-  .footer-nav a:hover {
-    color: var(--accent);
   }
 
   .footer-line,

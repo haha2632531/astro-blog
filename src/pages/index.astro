@@ -7,6 +7,7 @@ import LinkButton from "@components/LinkButton.astro";
 import PostCard from "@components/PostCard.astro";
 import getSortedPosts from "@utils/getSortedPosts";
 import getPostStats from "@utils/postStats";
+import { SITE } from "@config";
 
 const posts = await getCollection("blog");
 const sortedPosts = getSortedPosts(posts);
@@ -16,6 +17,8 @@ const recentPosts = sortedPosts.slice(0, 8);
 <Layout>
   <Header />
   <main id="main-content" class="home-page">
+    <h1 class="sr-only">{SITE.title}</h1>
+
     <div class="home-single-col">
       <ul class="card-list">
         {
@@ -50,18 +53,23 @@ const recentPosts = sortedPosts.slice(0, 8);
 </Layout>
 
 <style>
-  /* 容器与归档入口；配色一律复用 editorial.css 的绿系变量，
-     不再保留旧的橙色 --home-accent（#d65b3e / #f28a69）。 */
+  /* 配色变量保持原值，这里只承载单栏阅读流的容器与归档入口 */
   .home-page {
-    --home-ink: var(--ink);
-    --home-muted: var(--muted);
-    --home-accent: var(--accent);
+    --home-ink: #252820;
+    --home-muted: #77786f;
+    --home-accent: #d65b3e;
+  }
+
+  :global(html[data-theme="dark"]) .home-page {
+    --home-ink: #f0eee5;
+    --home-muted: #aaa99e;
+    --home-accent: #f28a69;
   }
 
   .home-single-col {
     max-width: var(--page-width);
     margin-inline: auto;
-    padding-block: 1.75rem 0;
+    padding-block: 2.5rem 0;
     padding-inline: var(--page-gutter);
   }
 
@@ -71,9 +79,9 @@ const recentPosts = sortedPosts.slice(0, 8);
   }
 
   .all-posts-btn-wrapper a {
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--white);
+    border: 1px solid rgb(var(--color-border));
+    border-radius: 0;
+    background: transparent;
     color: var(--home-ink);
   }
 

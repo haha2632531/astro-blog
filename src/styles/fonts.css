@@ -1,9 +1,6 @@
 /* 阿里普惠体 —— 规格取自 aijun.org (ComBox 主题)，字体文件与源站一致。
    现在作为 --display-font 的首选项在全站生效（正文、导航、文章标题），
-   标题排版规格见 components/PostCard.astro。这里只定义字体，不改动任何颜色。
-   注意：仓库里只有 Regular 一个字重文件（public/fonts 仅有
-   AliPuHuiTi_Regular.woff2），没有 Bold 文件，因此这里不虚构 Bold 字重；
-   标题的 600 字重由系统回退字体承担，不做假粗体。 */
+   标题排版规格见 components/PostCard.astro。这里只定义字体，不改动任何颜色。 */
 @font-face {
   font-family: "Ali PuHuiTi";
   src: url("/fonts/AliPuHuiTi_Regular.woff2") format("woff2");

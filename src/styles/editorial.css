@@ -19,12 +19,22 @@
   --display-font: "Ali PuHuiTi", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
   --header-bg: #f7f8f5eb;
   --footer-bg: #eef1eb;
+  --hero-bg: radial-gradient(circle at 78% 35%, #dcebe0 0, transparent 28%), linear-gradient(180deg, #f7f8f5, #f1f4ef);
+  --panel-bg: #ffffffa8;
+  --pill-bg: #fff;
   --primary-bg: #17231c;
   --primary-ink: #fff;
+  --secondary-bg: #ffffff8c;
+  --deep-bg: #17231c;
+  --deep-ink: #fff;
+  --deep-muted: #b9c7be;
+  --deep-link: #84d4aa;
   --prose: #26352c;
   --quote-ink: #244433;
   --code-bg: #e7ebe6;
   --code-block: #14231b;
+  --orbit-line: #afc9b8;
+  --orbit-inner: #cadbd0;
 
   --color-fill: 247, 248, 245;
   --color-text-base: 23, 35, 28;
@@ -45,12 +55,22 @@ html[data-theme="dark"] {
   --white: #26352c;
   --header-bg: #17211beb;
   --footer-bg: #202c24;
+  --hero-bg: radial-gradient(circle at 78% 35%, #294435 0, transparent 28%), linear-gradient(180deg, #17211b, #202c24);
+  --panel-bg: #26352ca8;
+  --pill-bg: #26352c;
   --primary-bg: #84d4aa;
   --primary-ink: #17231c;
+  --secondary-bg: #26352c8c;
+  --deep-bg: #101812;
+  --deep-ink: #edf3ee;
+  --deep-muted: #b3c1b8;
+  --deep-link: #84d4aa;
   --prose: #dce7df;
   --quote-ink: #b9dfc8;
   --code-bg: #29372e;
   --code-block: #101812;
+  --orbit-line: #587362;
+  --orbit-inner: #3b5545;
 
   --color-fill: 23, 33, 27;
   --color-text-base: 237, 243, 238;
@@ -100,15 +120,9 @@ a {
   line-height: 1.85;
 }
 
-/* 吸顶页头：毛玻璃 + 细线分隔，滚动时始终可用；页头背景本身带透明度 */
 header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
   background: var(--header-bg);
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 header .nav-container,
@@ -126,9 +140,6 @@ header .logo {
 header nav ul li a {
   color: var(--muted);
   font-size: 0.9rem;
-  /* 导航词不折行：配合 Header.astro 的 900px 汉堡断点，窄屏不再把
-     “技术服务 / 后台登录”竖向拆成两行 */
-  white-space: nowrap;
 }
 
 header nav a.active {
@@ -142,53 +153,7 @@ main.home-page {
   --home-accent: var(--accent);
 }
 
-/* 首页瘦刊头：不是大横幅 Hero，只有一行站名、一句简介和一行元信息。
-   站名、简介、文章数全部取自真实数据，不写死文案。 */
-.masthead {
-  max-width: var(--page-width);
-  margin-inline: auto;
-  padding: clamp(2rem, 5vw, 3rem) var(--page-gutter) 0;
-  text-align: center;
-}
-.masthead__title {
-  margin: 0;
-  color: var(--ink);
-  font-family: var(--display-font), "PingFang SC", "Noto Sans CJK SC", sans-serif;
-  font-size: clamp(1.875rem, 4.5vw, 2.5rem);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-}
-.masthead__desc {
-  margin: 0.625rem auto 0;
-  max-width: 34rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-  line-height: 1.7;
-}
-.masthead__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem 0.75rem;
-  margin: 0.875rem 0 0;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  font-variant-numeric: tabular-nums;
-}
-.masthead__meta .meta-dot {
-  opacity: 0.65;
-}
-.masthead__meta a {
-  color: var(--accent);
-  text-decoration: none;
-}
-.masthead__meta a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
+/* Hero 相关的样式已随首页改造移除；:root 中的配色变量保持原样，供其他页面使用。 */
 
 /* 文章列表容器：卡片网格（首条通栏大卡 + 两列等宽卡片）。
    首条占满一行后，若剩余条目为奇数，最后一条会自动撑满整行 ——
