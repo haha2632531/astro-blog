@@ -1,0 +1,245 @@
+:root {
+  /* 全站统一内容宽度与栏距：首页 / 归档 / 标签 / 文章详情 / 搜索 /
+     关于 / 404 / 页头 / 面包屑 / 分隔线 / 页脚 共用这两个尺寸令牌。
+     仅影响布局，不涉及任何配色。 */
+  --page-width: 62rem;
+  --page-gutter: 1rem;
+  /* 内页正文阅读列：约 40 汉字/行，长文更舒适；首页卡片网格不使用此值 */
+  --reading-width: 42rem;
+
+  --ink: #17231c;
+  --muted: #607067;
+  --accent: #1f7550;
+  --accent-soft: #dcecdf;
+  --paper: #f7f8f5;
+  --surface: #edf1eb;
+  --line: #dce2dc;
+  --white: #fff;
+  --shadow: 0 18px 55px #223d2e17;
+  --display-font: "Ali PuHuiTi", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --header-bg: #f7f8f5eb;
+  --footer-bg: #eef1eb;
+  --primary-bg: #17231c;
+  --primary-ink: #fff;
+  --prose: #26352c;
+  --quote-ink: #244433;
+  --code-bg: #e7ebe6;
+  --code-block: #14231b;
+
+  --color-fill: 247, 248, 245;
+  --color-text-base: 23, 35, 28;
+  --color-accent: 31, 117, 80;
+  --color-card: 237, 241, 235;
+  --color-card-muted: 220, 226, 220;
+  --color-border: 220, 226, 220;
+}
+
+html[data-theme="dark"] {
+  --ink: #edf3ee;
+  --muted: #b3c1b8;
+  --accent: #84d4aa;
+  --accent-soft: #294435;
+  --paper: #17211b;
+  --surface: #202c24;
+  --line: #34443a;
+  --white: #26352c;
+  --header-bg: #17211beb;
+  --footer-bg: #202c24;
+  --primary-bg: #84d4aa;
+  --primary-ink: #17231c;
+  --prose: #dce7df;
+  --quote-ink: #b9dfc8;
+  --code-bg: #29372e;
+  --code-block: #101812;
+
+  --color-fill: 23, 33, 27;
+  --color-text-base: 237, 243, 238;
+  --color-accent: 132, 212, 170;
+  --color-card: 32, 44, 36;
+  --color-card-muted: 52, 68, 58;
+  --color-border: 52, 68, 58;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--display-font), "Atkinson Hyperlegible", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  transition: background-color 0.35s, color 0.35s;
+}
+
+@media (width <= 760px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+section,
+footer {
+  max-width: var(--page-width);
+}
+
+a {
+  color: var(--accent);
+  transition: color 0.18s ease;
+}
+
+.prose {
+  color: var(--prose);
+  line-height: 1.85;
+}
+
+/* 吸顶页头：毛玻璃 + 细线分隔，滚动时始终可用；页头背景本身带透明度 */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+header .nav-container,
+header + hr,
+header > hr {
+  max-width: var(--page-width);
+}
+
+header .logo {
+  color: var(--ink);
+  font-family: var(--display-font), Georgia, serif;
+  letter-spacing: -0.04em;
+}
+
+header nav ul li a {
+  color: var(--muted);
+  font-size: 0.9rem;
+  /* 导航词不折行：配合 Header.astro 的 900px 汉堡断点，窄屏不再把
+     “技术服务 / 后台登录”竖向拆成两行 */
+  white-space: nowrap;
+}
+
+header nav a.active {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+main.home-page {
+  --home-ink: var(--ink);
+  --home-muted: var(--muted);
+  --home-accent: var(--accent);
+}
+
+/* 首页瘦刊头：不是大横幅 Hero，只有一行站名、一句简介和一行元信息。
+   站名、简介、文章数全部取自真实数据，不写死文案。 */
+.masthead {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 3rem) var(--page-gutter) 0;
+  text-align: center;
+}
+.masthead__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--display-font), "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  font-size: clamp(1.875rem, 4.5vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.masthead__desc {
+  margin: 0.625rem auto 0;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+.masthead__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  margin: 0.875rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.masthead__meta .meta-dot {
+  opacity: 0.65;
+}
+.masthead__meta a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.masthead__meta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 文章列表容器：卡片网格（首条通栏大卡 + 两列等宽卡片）。
+   首条占满一行后，若剩余条目为奇数，最后一条会自动撑满整行 ——
+   即 li:last-child:nth-child(even)，与截图中的 flex-wrap 效果一致。
+   配色沿用 --line / --white，不引入任何新颜色。 */
+.card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.card-list > li:first-child {
+  grid-column: 1 / -1;
+}
+.card-list > li:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
+
+/* 首条通栏大卡：标题与内边距放大一档（卡片本体样式在 PostCard.astro） */
+.card-list > li:first-child .post-card-inner {
+  padding: clamp(1.5rem, 2.6vw, 2rem);
+}
+.card-list > li:first-child .post-card__title {
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .card-list {
+    grid-template-columns: 1fr;
+  }
+  .card-list > li:first-child .post-card__title {
+    font-size: 1.375rem;
+  }
+}
+
+/* 归档页 / 标签文章页：单栏列表，条目由 PostListItem.astro 提供细线分隔。
+   与首页的卡片网格（.card-list）并存，互不影响。 */
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+footer {
+  background: var(--footer-bg);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  padding-top: 1.5rem;
+}
