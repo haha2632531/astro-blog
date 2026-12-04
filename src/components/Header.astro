@@ -191,7 +191,9 @@ const { activeNav } = Astro.props;
     @apply relative flex w-full items-start justify-between p-4 sm:items-center sm:py-8;
   }
   .logo {
-    @apply absolute py-1 text-xl font-semibold sm:static sm:text-2xl;
+    @apply absolute py-1 font-semibold sm:static;
+    /* 与文章主标题 .post-title 同号：clamp(1.875rem, 3vw, 2.25rem) */
+    font-size: clamp(1.875rem, 3vw, 2.25rem);
   }
   .hamburger-menu {
     @apply self-end p-2 sm:hidden;
