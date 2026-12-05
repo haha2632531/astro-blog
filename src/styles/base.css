@@ -32,15 +32,6 @@
     @apply flex min-h-[100svh] flex-col bg-skin-fill text-skin-base 
     selection:bg-skin-accent selection:bg-opacity-70 selection:text-skin-inverted;
   }
-  /* 导航栏改为顶部浮动卡片后，给内容留出顶部空间，避免被遮住 */
-  body {
-    padding-top: 5.5rem;
-  }
-  @media (min-width: 640px) {
-    body {
-      padding-top: 7rem;
-    }
-  }
   section,
   footer {
     @apply mx-auto px-4;
