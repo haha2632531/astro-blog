@@ -9,7 +9,6 @@ const { activeNav } = Astro.props;
 ---
 
 <header class="site-header">
-  <a id="skip-to-content" href="#main-content">跳到内容</a>
   <div class="nav-container">
     <div class="top-nav-wrap">
       <a href="/" class="logo whitespace-nowrap">
@@ -180,9 +179,6 @@ const { activeNav } = Astro.props;
 </header>
 
 <style>
-  #skip-to-content {
-    @apply absolute -top-full left-16 z-50 bg-skin-accent px-3 py-2 text-skin-inverted transition-all focus:top-4;
-  }
   /* 按企民星官网导航栏布局：通栏顶栏，高 68px，吸顶，下边框线 */
   .site-header {
     position: sticky;
