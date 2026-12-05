@@ -56,42 +56,32 @@ const { activeNav } = Astro.props;
           </li>
         </ul>
         <div class="nav-actions">
-          <form
-            class="nav-search-form"
-            action="/search/"
-            method="get"
-            role="search"
+          <a
+            class="nav-search-link"
+            href="/search/"
+            aria-label="搜索文章"
+            title="搜索文章"
           >
-            <label class="sr-only" for="nav-search-input">搜索文章</label>
-            <input
-              id="nav-search-input"
-              type="search"
-              name="q"
-              placeholder="搜索文章..."
-              autocomplete="off"
-            />
-            <button type="submit" aria-label="搜索">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="10.8"
-                  cy="10.8"
-                  r="6.8"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"></circle>
-                <path
-                  d="m16 16 5 5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"></path>
-              </svg>
-            </button>
-          </form>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle
+                cx="10.8"
+                cy="10.8"
+                r="6.8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"></circle>
+              <path
+                d="m16 16 5 5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"></path>
+            </svg>
+          </a>
           <a
             class="nav-login-link"
             href="https://app.pagescms.org/haha2632531/astro-blog/main/collection/posts"
@@ -232,20 +222,14 @@ const { activeNav } = Astro.props;
     @apply flex items-center;
     gap: 16px;
   }
-  .nav-search-form {
-    @apply flex items-center rounded border border-skin-line bg-skin-fill;
-    width: 10rem;
+  /* 搜索只留放大镜图标，点开进搜索页 */
+  .nav-search-link {
+    @apply flex items-center p-1;
   }
-  .nav-search-form input {
-    @apply min-w-0 flex-1 bg-transparent px-3 py-2 text-sm text-skin-base outline-none;
+  .nav-search-link:hover {
+    color: rgb(var(--color-accent));
   }
-  .nav-search-form input::placeholder {
-    opacity: 0.75;
-  }
-  .nav-search-form button {
-    @apply px-2 py-2;
-  }
-  .nav-search-form svg {
+  .nav-search-link svg {
     @apply h-5 w-5;
   }
   .nav-login-link {
@@ -294,7 +278,6 @@ const { activeNav } = Astro.props;
     .top-nav-wrap {
       gap: 14px;
     }
-    .nav-search-form,
     .nav-login-link {
       display: none;
     }
