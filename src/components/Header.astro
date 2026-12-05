@@ -8,7 +8,7 @@ export interface Props {
 const { activeNav } = Astro.props;
 ---
 
-<header>
+<header class="site-header">
   <a id="skip-to-content" href="#main-content">跳到内容</a>
   <div class="nav-container">
     <div class="top-nav-wrap">
@@ -182,16 +182,31 @@ const { activeNav } = Astro.props;
   #skip-to-content {
     @apply absolute -top-full left-16 z-50 bg-skin-accent px-3 py-2 text-skin-inverted transition-all focus:top-4;
   }
+  /* 导航栏卡片浮动在上层：固定在顶部，圆角卡片 + 毛玻璃 + 阴影 */
+  .site-header {
+    position: fixed;
+    top: 0.75rem;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 0 0.75rem;
+  }
   .nav-container {
     @apply mx-auto flex flex-col items-center justify-between sm:flex-row;
     max-width: var(--page-width);
+    background-color: rgb(var(--color-fill) / 0.9);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgb(var(--color-border));
+    border-radius: 1rem;
+    box-shadow: 0 8px 30px rgb(0 0 0 / 0.12);
   }
-  /* 导航栏下面的分隔线：通栏自适应，随视口宽度走，不再限 62rem */
+  /* 卡片自带阴影，下面的通栏分隔线不再需要 */
   .nav-divider {
-    @apply w-full border-skin-line;
+    display: none;
   }
   .top-nav-wrap {
-    @apply relative flex w-full items-start justify-between p-4 sm:items-center sm:py-8;
+    @apply relative flex w-full items-start justify-between p-4 sm:items-center sm:py-4;
   }
   .logo {
     @apply absolute py-1 font-semibold sm:static;
