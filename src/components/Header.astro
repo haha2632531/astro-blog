@@ -1,6 +1,5 @@
 ---
 import { LOGO_IMAGE, SITE } from "@config";
-import Hr from "./Hr.astro";
 
 export interface Props {
   activeNav?: "posts" | "tags" | "services" | "resources" | "about" | "search";
@@ -176,7 +175,7 @@ const { activeNav } = Astro.props;
       </nav>
     </div>
   </div>
-  <Hr />
+  <hr class="nav-divider" aria-hidden="true" />
 </header>
 
 <style>
@@ -186,6 +185,10 @@ const { activeNav } = Astro.props;
   .nav-container {
     @apply mx-auto flex flex-col items-center justify-between sm:flex-row;
     max-width: var(--page-width);
+  }
+  /* 导航栏下面的分隔线：通栏自适应，随视口宽度走，不再限 62rem */
+  .nav-divider {
+    @apply w-full border-skin-line;
   }
   .top-nav-wrap {
     @apply relative flex w-full items-start justify-between p-4 sm:items-center sm:py-8;
