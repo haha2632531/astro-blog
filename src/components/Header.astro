@@ -13,7 +13,6 @@ const { activeNav } = Astro.props;
   <div class="nav-container">
     <div class="top-nav-wrap">
       <a href="/" class="logo whitespace-nowrap">
-        <span class="logo-mark">瑜</span>
         {
           LOGO_IMAGE.enable ? (
             <img
@@ -207,22 +206,6 @@ const { activeNav } = Astro.props;
     gap: 10px;
     /* 与文章主标题 .post-title 同号：clamp(1.875rem, 3vw, 2.25rem) */
     font-size: clamp(1.875rem, 3vw, 2.25rem);
-  }
-  /* 绿色方块字标，与企民星的 logo-mark 同款做法 */
-  .logo-mark {
-    width: 34px;
-    height: 34px;
-    flex: none;
-    border-radius: 9px;
-    background: rgb(var(--color-accent));
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-size: 17px;
-    font-weight: 700;
-  }
-  html[data-theme="dark"] .logo-mark {
-    color: #17211b;
   }
 
   #nav-menu {
