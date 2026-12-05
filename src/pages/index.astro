@@ -11,7 +11,13 @@ import { SITE } from "@config";
 
 const posts = await getCollection("blog");
 const sortedPosts = getSortedPosts(posts);
-const recentPosts = sortedPosts.slice(0, 8);
+// 首页首条通栏大卡 = 精选文章：在 Pages CMS 后台勾选「设为精选文章」的那篇。
+// 有多篇勾选时取时间最新的一篇，其余精选文章仍按时间排在后面的卡片里，不重复出现。
+const featuredPost = sortedPosts.find(post => post.data.featured);
+const restPosts = sortedPosts.filter(post => post !== featuredPost);
+const recentPosts = featuredPost
+  ? [featuredPost, ...restPosts.slice(0, 7)]
+  : sortedPosts.slice(0, 8);
 ---
 
 <Layout>
@@ -30,6 +36,7 @@ const recentPosts = sortedPosts.slice(0, 8);
                 frontmatter={data}
                 wordCount={count}
                 readingMinutes={minutes}
+                featured={featuredPost !== undefined && slug === featuredPost.slug}
               />
             );
           })
