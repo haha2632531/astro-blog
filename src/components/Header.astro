@@ -8,7 +8,7 @@ export interface Props {
 const { activeNav } = Astro.props;
 ---
 
-<header>
+<header id="site-header">
   <a id="skip-to-content" href="#main-content">跳到内容</a>
   <div class="nav-container">
     <div class="top-nav-wrap">
@@ -184,7 +184,17 @@ const { activeNav } = Astro.props;
   }
   .nav-container {
     @apply mx-auto flex flex-col items-center justify-between sm:flex-row;
-    max-width: var(--page-width);
+    /* 导航栏比正文窄一些：62rem -> 56rem */
+    max-width: 56rem;
+  }
+  /* 导航互动带阴影：滚动时导航栏底部出现柔和阴影 */
+  #site-header.is-scrolled {
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.08);
+  }
+  /* 导航链接悬停时带阴影 */
+  nav ul li a:hover {
+    border-radius: 0.375rem;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
   }
   /* 导航栏下面的分隔线：通栏自适应，随视口宽度走，不再限 62rem */
   .nav-divider {
@@ -290,4 +300,19 @@ const { activeNav } = Astro.props;
 
   toggleNav();
   document.addEventListener("astro:after-swap", toggleNav);
+
+  /* 滚动时给导航栏加阴影，回到顶部时去掉；导航栏保持在文档流中，文章内容正常滚动 */
+  function headerShadow() {
+    const header = document.querySelector("#site-header");
+    if (!header || header.dataset.shadowInit) return;
+    header.dataset.shadowInit = "true";
+    const onScroll = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  headerShadow();
+  document.addEventListener("astro:after-swap", headerShadow);
 </script>
